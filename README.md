@@ -24,12 +24,12 @@ One Excel workbook over 1,000 vehicle records: six sheets, 1,788 worksheet formu
 README.md                                    this file
 docs/analysis-and-design.pdf                 the Analysis & Design document, 50 pages
 images/00-analysis-and-design.png            the cover of the Analysis & Design document
-data/Car_Sales_Data_Dashboard_FIXED.xlsx     the untouched project workbook, six sheets, 1,097,671 bytes
-build/BUILD.md                               how the document is rebuilt, and what each file in build/ is
-build/build.py                               the whole document as one Python script: every page, table and figure
-build/car.html                               the rendered HTML Chrome prints, an output of build.py
-build/figs/                                  the 22 sheet and chart crops the HTML refers to
-build/scripts/                               the three throwaway scripts that turned the workbook into those images
+data/Car_Sales_Data_Dashboard_FIXED.xlsx     the project workbook, six sheets, unmodified
+build/BUILD.md                               how the document is rebuilt
+build/build.py                               the document as one Python script
+build/car.html                               the rendered HTML Chrome prints
+build/figs/                                  the 22 sheet and chart crops
+build/scripts/                               the three scripts that made those images
 ```
 
 ## The document
