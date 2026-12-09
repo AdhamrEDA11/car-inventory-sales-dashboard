@@ -61,3 +61,7 @@ Every figure in the document is either recomputed from the 1,000 rows of the `Ca
 ---
 
 Adham Reda · data analyst · Excel, worksheet formulas, PivotTable, Power Query
+
+---
+
+Code in this repository is [MIT licensed](LICENSE). The written documents and images are © 2026 Adham Reda.
