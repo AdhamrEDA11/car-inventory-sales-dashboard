@@ -1,4 +1,10 @@
 import subprocess, time, os, sys, uno
+
+# Paths default to this repository; override with CAR_RENDER_XLSX and CAR_FIG_PDF_DIR.
+HERE = os.path.dirname(os.path.abspath(__file__))
+RENDER_XLSX = os.environ.get('CAR_RENDER_XLSX', os.path.join(HERE, '..', 'fig', 'car_render.xlsx'))
+PDF_DIR = os.environ.get('CAR_FIG_PDF_DIR', os.path.join(HERE, '..', 'fig', 'pdf'))
+os.makedirs(PDF_DIR, exist_ok=True)
 from com.sun.star.beans import PropertyValue
 
 def prop(n,v):
@@ -14,7 +20,7 @@ for i in range(30):
         time.sleep(1)
 desktop=ctx.ServiceManager.createInstanceWithContext("com.sun.star.frame.Desktop", ctx)
 
-SRC="file:///tmp/fig/car_render.xlsx"
+SRC="file://" + os.path.abspath(RENDER_XLSX)
 def load():
     return desktop.loadComponentFromURL(SRC,"_blank",0,(prop("Hidden",True),))
 
@@ -65,7 +71,7 @@ for name,sh,c1,r1,c2,r2 in FIGS:
     st.ScaleToPages=0
     st.ScaleToPagesX=0; st.ScaleToPagesY=0
     st.LeftMargin=200; st.RightMargin=200; st.TopMargin=200; st.BottomMargin=200
-    out=f"/tmp/fig/{name}.pdf"
+    out=os.path.join(PDF_DIR, f"{name}.pdf")
     doc.storeToURL("file://"+out,(prop("FilterName","calc_pdf_Export"),prop("Overwrite",True)))
     print("exported",name,int(w),int(h),os.path.getsize(out))
 doc.close(False)

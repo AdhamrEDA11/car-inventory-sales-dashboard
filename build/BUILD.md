@@ -34,4 +34,11 @@ google-chrome --headless=new --no-sandbox --disable-gpu \
 - `export.py`, `export2.py` - export each sheet area to PDF from a render copy of the workbook.
 - `crop.py` - render each PDF to PNG at a fixed width, then crop to the non-white bounding box with an 8px pad.
 
+These three do not run from a clone on their own. They drive a running LibreOffice through its UNO
+bridge (`uno:socket,host=127.0.0.1,port=2002`), and they need a render copy of the workbook with the
+`_xlfn` dynamic-array formulas stripped, which is not committed. They are here so the crops can be
+traced back to the steps that made them, not as a build step: `build.py` and `figs/` are all a
+rebuild needs. Their paths default to this repository - `build/fig/car_render.xlsx` and
+`build/fig/pdf/` - and `CAR_RENDER_XLSX`, `CAR_FIG_PDF_DIR` and `CAR_FIGS_DIR` override them.
+
 The render copy had its `_xlfn` dynamic-array formulas stripped, because LibreOffice renders them as `#NAME?`; the cached values are what the crops show. The workbook itself is unmodified.

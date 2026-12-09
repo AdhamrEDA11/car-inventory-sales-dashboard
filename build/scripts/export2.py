@@ -1,4 +1,10 @@
 import subprocess, time, os, sys, uno
+
+# Paths default to this repository; override with CAR_RENDER_XLSX and CAR_FIG_PDF_DIR.
+HERE = os.path.dirname(os.path.abspath(__file__))
+RENDER_XLSX = os.environ.get('CAR_RENDER_XLSX', os.path.join(HERE, '..', 'fig', 'car_render.xlsx'))
+PDF_DIR = os.environ.get('CAR_FIG_PDF_DIR', os.path.join(HERE, '..', 'fig', 'pdf'))
+os.makedirs(PDF_DIR, exist_ok=True)
 from com.sun.star.beans import PropertyValue
 def prop(n,v):
     p=PropertyValue(); p.Name=n; p.Value=v; return p
@@ -6,7 +12,7 @@ local=uno.getComponentContext()
 resolver=local.ServiceManager.createInstanceWithContext("com.sun.star.bridge.UnoUrlResolver", local)
 ctx=resolver.resolve("uno:socket,host=127.0.0.1,port=2002;urp;StarOffice.ComponentContext")
 desktop=ctx.ServiceManager.createInstanceWithContext("com.sun.star.frame.Desktop", ctx)
-SRC="file:///tmp/fig/car_render.xlsx"
+SRC="file://" + os.path.abspath(RENDER_XLSX)
 FIGS={
  "main":("Main",1,1,8,16),
  "dash_full":("Dash_Count",0,0,56,205),
@@ -50,7 +56,7 @@ for name in sel:
     st.Height=int(h*1.02)+600
     st.ScaleToPages=0; st.ScaleToPagesX=0; st.ScaleToPagesY=0
     st.LeftMargin=150; st.RightMargin=150; st.TopMargin=150; st.BottomMargin=150
-    out=f"/tmp/fig/{name}.pdf"
+    out=os.path.join(PDF_DIR, f"{name}.pdf")
     doc.storeToURL("file://"+out,(prop("FilterName","calc_pdf_Export"),prop("Overwrite",True)))
     doc.close(False)
     print(name,int(w),int(h),os.path.getsize(out),flush=True)
