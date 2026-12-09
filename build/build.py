@@ -1,7 +1,9 @@
 # -*- coding: utf-8 -*-
 import pandas as pd, html, json, os
 
-SRC='/downloads/Car_Sales_Data_Dashboard_FIXED.xlsx'
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SRC = os.path.join(ROOT, 'data', 'Car_Sales_Data_Dashboard_FIXED.xlsx')
+OUT = os.path.join(ROOT, 'build', 'car.html')
 df = pd.read_excel(SRC, sheet_name='Car Data', header=1, nrows=1000)
 S = df[df.Status=='Sold']
 N = len(df)
@@ -1012,7 +1014,7 @@ add('Section 17 · Page specification (1 of 14)', f"""
 <p class="deck">What the workbook is, four live totals, and a guide to the other five sheets.</p>
 
 <figure>
-<img src="figs/web/main.png" alt="Main sheet">
+<img src="figs/main.png" alt="Main sheet">
 <figcaption>Figure 1. Main, the front door: title, four live totals, and a guide to the other five sheets.</figcaption>
 <span class="src">Source: Car_Sales_Data_Dashboard_FIXED.xlsx, sheet Main, B2:I17</span>
 </figure>
@@ -1040,7 +1042,7 @@ add('Section 17 · Page specification (2 of 14)', f"""
 <p class="deck">The first screen a reader sees: eleven cards, four doughnuts and two controls, across 56 columns.</p>
 
 <figure>
-<img src="figs/web/dash_kpi.png" alt="Dashboard header and KPI band">
+<img src="figs/dash_kpi.png" alt="Dashboard header and KPI band">
 <figcaption>Figure 2. The header strip and KPI band: brand search, year selector, four headline cards, the status split, and the margin doughnut.</figcaption>
 <span class="src">Source: Car_Sales_Data_Dashboard_FIXED.xlsx, sheet Dash_Count, rows 1-25</span>
 </figure>
@@ -1068,13 +1070,13 @@ add('Section 17 · Page specification (3 of 14)', f"""
 <p class="deck">Ten bar charts in two rows, one row for where the stock sits, one for which models move.</p>
 
 <figure>
-<img src="figs/web/dash_dealer.png" alt="Dealer charts">
+<img src="figs/dash_dealer.png" alt="Dealer charts">
 <figcaption>Figure 3. The dealer row: count, sold, available, reserved and in service, sorted independently in each chart.</figcaption>
 <span class="src">Source: Dash_Count, rows 51-77; charts 6-10; ranges Count!R48:R57 with S:T, U, V and W</span>
 </figure>
 
 <figure>
-<img src="figs/web/dash_model.png" alt="Model charts">
+<img src="figs/dash_model.png" alt="Model charts">
 <figcaption>Figure 4. The model row as the workbook opens: five charts with no bars, because their category list is empty until a brand is typed.</figcaption>
 <span class="src">Source: Dash_Count, rows 151-205; charts 1-5; categories Count!R7:R18</span>
 </figure>
@@ -1101,7 +1103,7 @@ add('Section 17 · Page specification (4 of 14)', f"""
 <p class="deck">Five category charts and three mix doughnuts: the part of the dashboard that says what the book is made of.</p>
 
 <figure>
-<img src="figs/web/dash_cat.png" alt="Category charts">
+<img src="figs/dash_cat.png" alt="Category charts">
 <figcaption>Figure 5. The category row: 509 SUVs against 3 minivans, in count and in each of the four statuses.</figcaption>
 <span class="src">Source: Dash_Count, rows 29-49; charts 12-16; ranges Count!J40:J46 with K, L, M, N and O</span>
 </figure>
@@ -1127,13 +1129,13 @@ add('Section 17 · Page specification (5 of 14)', f"""
 <p class="deck">Three lines that answer "is it getting better" and "where does it come from", with a label that is wrong.</p>
 
 <figure>
-<img src="figs/web/dash_trend.png" alt="Trend lines">
+<img src="figs/dash_trend.png" alt="Trend lines">
 <figcaption>Figure 6. Sales by month and by model year. July is the peak at 60; the year line falls from 2025 back to 2019.</figcaption>
 <span class="src">Source: Dash_Count, rows 78-98; charts 17-18; ranges Count!AH22:AI33 and AG7:AI13</span>
 </figure>
 
 <figure>
-<img src="figs/web/dash_country.png" alt="Country line">
+<img src="figs/dash_country.png" alt="Country line">
 <figcaption>Figure 7. The country line: five series over ten countries of origin, with the top country called out above it.</figcaption>
 <span class="src">Source: Dash_Count, rows 101-131; chart 11; range Count!J22:O31</span>
 </figure>
@@ -1159,7 +1161,7 @@ add('Section 17 · Page specification (6 of 14)', f"""
 <div class="two">
 <div style="flex:0 0 52mm">
 <figure style="margin-top:1mm">
-<img src="figs/web/dash_colour.png" alt="Colour doughnuts">
+<img src="figs/dash_colour.png" alt="Colour doughnuts">
 <figcaption>Figure 8. Three of the five colour doughnuts: sold, available, reserved.</figcaption>
 <span class="src">Source: Dash_Count, columns 40-56; charts 32-34</span>
 </figure>
@@ -1179,7 +1181,7 @@ dashboard.</p>
 </div>
 
 <figure>
-<img src="figs/web/dash_stray.png" alt="Stranded charts">
+<img src="figs/dash_stray.png" alt="Stranded charts">
 <figcaption>Figure 9. The two charts anchored at row 290: Colors Count and Colors In Service, 85 rows below the canvas.</figcaption>
 <span class="src">Source: Dash_Count, rows 290-335; charts 35-36</span>
 </figure>
@@ -1198,7 +1200,7 @@ add('Section 17 · Page specification (7 of 14)', f"""
 <div class="two">
 <div style="flex:0 0 84mm">
 <figure style="margin-top:1mm">
-<img src="figs/web/count_brand.png" alt="Brand table">
+<img src="figs/count_brand.png" alt="Brand table">
 <figcaption>Figure 10. The brand table, sorted by count, with the status split and the share row beneath it.</figcaption>
 <span class="src">Source: Count, A4:G32</span>
 </figure>
@@ -1231,7 +1233,7 @@ add('Section 17 · Page specification (8 of 14)', f"""
 <div class="two">
 <div style="flex:0 0 84mm">
 <figure style="margin-top:1mm">
-<img src="figs/web/count_search.png" alt="Search-driven table">
+<img src="figs/count_search.png" alt="Search-driven table">
 <figcaption>Figure 11. The filtered table at I4:N24 and, beneath it, the regional block it rebuilds from the rows that match.</figcaption>
 <span class="src">Source: Count, I4:O32</span>
 </figure>
@@ -1263,7 +1265,7 @@ add('Section 17 · Page specification (9 of 14)', f"""
 <p class="deck">Eight blocks, each a list built from the rows, each carrying the same five columns: count and the four statuses.</p>
 
 <figure>
-<img src="figs/web/count_dist.png" alt="Distribution blocks">
+<img src="figs/count_dist.png" alt="Distribution blocks">
 <figcaption>Figure 12. Four of the eight distribution blocks: colour, transmission and fuel on the left, year, month and service history on the right.</figcaption>
 <span class="src">Source: Count, Q6:AL47</span>
 </figure>
@@ -1298,7 +1300,7 @@ add('Section 17 · Page specification (10 of 14)', f"""
 <p class="deck">Twenty cells that answer the questions a reader asks out loud, and the four of them that are wrong.</p>
 
 <figure>
-<img src="figs/web/count_summary.png" alt="Summary answers">
+<img src="figs/count_summary.png" alt="Summary answers">
 <figcaption>Figure 13. The summary block: top model, top brand, top country, the money totals, and the top three colours.</figcaption>
 <span class="src">Source: Count, Q60:W90</span>
 </figure>
@@ -1330,7 +1332,7 @@ add('Section 17 · Page specification (11 of 14)', f"""
 <p class="deck">The one place where price, cost and profit sit side by side by status, over nine models.</p>
 
 <figure>
-<img src="figs/web/pivot.png" alt="PivotTable">
+<img src="figs/pivot.png" alt="PivotTable">
 <figcaption>Figure 14. PivotTable7: brand, model and category down the rows, status across the columns, four values in each.</figcaption>
 <span class="src">Source: Pivot, A12:U82; PivotTable7 over the Excel Data Model</span>
 </figure>
@@ -1358,7 +1360,7 @@ add('Section 17 · Page specification (12 of 14)', f"""
 <p class="deck">A title, a search box, twenty brands and five columns waiting for measures.</p>
 
 <figure>
-<img src="figs/web/feas.png" alt="Feasibility sheet">
+<img src="figs/feas.png" alt="Feasibility sheet">
 <figcaption>Figure 15. The Feasibility sheet as the workbook opens: the brand list is live and the five measure columns are empty.</figcaption>
 <span class="src">Source: Feasibility $, A1:R24</span>
 </figure>
@@ -1391,7 +1393,7 @@ add('Section 17 · Page specification (13 of 14)', f"""
 <p class="deck">One thousand rows, twenty-four fields, and a profit formula repeated on every one of them.</p>
 
 <figure>
-<img src="figs/web/cardata_top.png" alt="Car Data top rows">
+<img src="figs/cardata_top.png" alt="Car Data top rows">
 <figcaption>Figure 16. The header row and the first rows of Car Data, with the table banner above them.</figcaption>
 <span class="src">Source: Car Data, A1:X14</span>
 </figure>
@@ -1421,7 +1423,7 @@ add('Section 17 · Page specification (14 of 14)', f"""
 <p class="deck">The single most consequential detail in the workbook: two rows of totals, both inside the table, one of them double.</p>
 
 <figure>
-<img src="figs/web/cardata_totals.png" alt="Car Data totals rows">
+<img src="figs/cardata_totals.png" alt="Car Data totals rows">
 <figcaption>Figure 17. The bottom of Car Data: the last data rows, then the sum row at 1003, then the subtotal row at 1004.</figcaption>
 <span class="src">Source: Car Data, A991:X1004</span>
 </figure>
@@ -1865,5 +1867,6 @@ for i,(eyebrow,inner) in enumerate(PAGES, start=1):
 doc = f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <title>Car Inventory &amp; Sales - Analysis &amp; Design</title>
 <style>{CSS}</style></head><body>{''.join(out)}</body></html>"""
-open('/downloads/build/car.html','w').write(doc)
+os.makedirs(os.path.dirname(OUT), exist_ok=True)
+open(OUT,'w').write(doc)
 print("pages:", TOTAL, "bytes:", len(doc))

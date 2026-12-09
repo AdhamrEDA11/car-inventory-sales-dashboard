@@ -40,17 +40,19 @@ It reports the workbook as it is, including the one number the dashboard display
 
 ## Reproducing the document
 
-`build/` holds the sources: `build.py` writes `car.html`, and Chrome prints that to PDF. The print is not a plain one. The page size and margins come from the `@page` rule inside the script, and the header and footer have to be suppressed, so the Chrome step needs the flags `BUILD.md` lists:
+`build/` holds the sources. From a fresh clone, at the repository root:
 
 ```
-python3 build.py
+python3 build/build.py
 google-chrome --headless=new --no-sandbox --disable-gpu \
   --no-pdf-header-footer \
-  --print-to-pdf=car.pdf \
-  file:///absolute/path/to/car.html
+  --print-to-pdf=build/car.pdf \
+  file://$PWD/build/car.html
 ```
 
-Three paths in `build.py` are the ones the document was built on and need pointing at this repository first: it reads the workbook from `/downloads/Car_Sales_Data_Dashboard_FIXED.xlsx`, it writes `car.html` to `/downloads/build/`, and it refers to its images as `figs/web/` where this repository keeps them in `build/figs/`. `build/car.html` is the printed output as it was produced, so the PDF can be reproduced from it without running the script at all.
+`build.py` prints the page count when it finishes (50). The page size and margins come from the `@page` rule inside the script and the header and footer have to be suppressed, so the print needs those flags; a plain print from the browser does not produce this PDF. Both paths resolve from the script's own location, so the workbook is read from `data/` and the HTML is written to `build/`.
+
+Run from a clean checkout of this repository, those two commands produce a 50-page A4 PDF with the same title, CIS-AD-01. The bytes are not identical to `docs/analysis-and-design.pdf`, because Chrome stamps every PDF it writes with its own creation time.
 
 ## Where the numbers come from
 
